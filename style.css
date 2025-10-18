@@ -1,0 +1,446 @@
+/* Variables de Color basadas en el logo */
+:root {
+    --color-fondo-oscuro: #1A1A1A;
+    --color-primario-dorado: #D49E5F; /* Naranja/Dorado tostado */
+    --color-secundario-turquesa: #42B8B0; /* Turquesa/Azul verdoso */
+    --color-texto-claro: #F5E8C7; /* Blanco crema/beige */
+    --color-acento-claro: #FFFFFF;
+    --font-titulo: 'Libre Baskerville', serif; /* Tipografía elegante */
+    --font-cuerpo: 'Montserrat', sans-serif; /* Tipografía legible */
+}
+
+/* Estilos Globales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-cuerpo);
+    background-color: var(--color-fondo-oscuro);
+    color: var(--color-texto-claro);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-titulo);
+    color: var(--color-primario-dorado);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h2 {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-secundario-turquesa);
+    margin-bottom: 30px;
+}
+
+a {
+    color: var(--color-secundario-turquesa);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primario-dorado);
+}
+
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- ENCABEZADO CORREGIDO --- */
+header {
+    background-color: #0d0d0d;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--color-secundario-turquesa);
+    padding: 0; /* Padding movido a .header-content */
+}
+
+/* Contenedor CLAVE para la alineación */
+.header-content {
+    display: flex;
+    /* Alinea el botón de menú a la izquierda y el logo-group a la derecha */
+    justify-content: space-between; 
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 30px; /* Padding interno */
+}
+
+/* Agrupación del Logo y el H1 */
+.logo-group {
+    display: flex;
+    flex-direction: column; /* Coloca el H1 debajo del logo */
+    align-items: flex-end; /* Alinea el contenido (logo y H1) a la derecha */
+    text-align: right;
+    margin-left: auto; /* Esto ayuda a asegurar la alineación a la derecha */
+}
+
+/* AJUSTE DEL TAMAÑO DEL LOGO */
+.logo-img {
+    height: 90px; /* Tamaño del logo */
+    width: auto;
+    border: 2px solid var(--color-primario-dorado);
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #2a2a2a;
+    display: block; /* Asegura que la imagen no tenga espacio adicional */
+}
+
+header h1 {
+    font-size: 1.2em; /* Reducido para que quepa mejor */
+    margin-top: 5px; 
+    line-height: 1.2;
+    white-space: nowrap; 
+    color: var(--color-texto-claro); 
+    font-family: var(--font-cuerpo); 
+    letter-spacing: 1px;
+    text-transform: none; /* Quitamos uppercase para mejor legibilidad del nombre de la agencia */
+}
+
+/* POSICIONAMIENTO DEL BOTÓN DE MENÚ (A LA IZQUIERDA) */
+.openbtn-menu {
+    font-size: 1.2em;
+    cursor: pointer;
+    color: var(--color-primario-dorado);
+    padding: 5px 10px;
+    border: 1px solid var(--color-primario-dorado);
+    border-radius: 5px;
+    z-index: 1002;
+    margin-right: 20px; /* Espacio entre el botón y el resto del contenido */
+}
+
+
+/* --- MENÚ LATERAL (SIDEBAR) (Mantenido) --- */
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: var(--color-fondo-oscuro);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    border-right: 3px solid var(--color-secundario-turquesa);
+}
+
+.sidebar a {
+    padding: 15px 25px;
+    font-size: 1.5em;
+    color: var(--color-texto-claro);
+    display: block;
+    transition: 0.3s;
+    font-family: var(--font-titulo);
+}
+
+.sidebar a:hover {
+    color: var(--color-primario-dorado);
+    background-color: #2a2a2a;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 3em;
+    margin-left: 50px;
+}
+
+#main-content {
+    transition: margin-left .5s;
+    padding: 0;
+}
+
+/* --- SECCIONES DE PREVISUALIZACIÓN EN INDEX (Mantenidas) --- */
+.preview-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.preview-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.preview-card {
+    background-color: #282828;
+    border: 1px solid var(--color-secundario-turquesa);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.preview-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(212, 158, 95, 0.5);
+}
+
+.preview-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.preview-content {
+    padding: 15px;
+}
+
+.preview-content h4 {
+    color: var(--color-primario-dorado);
+    margin-bottom: 10px;
+    font-family: var(--font-titulo);
+}
+
+.preview-content p {
+    font-size: 0.9em;
+    color: var(--color-texto-claro);
+    margin-bottom: 15px;
+}
+
+.btn-more {
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: var(--color-secundario-turquesa);
+    color: var(--color-fondo-oscuro);
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-more:hover {
+    background-color: var(--color-primario-dorado);
+    color: var(--color-fondo-oscuro);
+}
+
+/* --- SECCIÓN PAQUETES (paquetes.html) (Mantenidas) --- */
+.paquetes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.paquete-card {
+    background-color: #282828;
+    border: 2px solid var(--color-primario-dorado);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.paquete-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(66, 184, 176, 0.4);
+}
+
+.paquete-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--color-secundario-turquesa);
+}
+
+.paquete-info {
+    padding: 20px;
+}
+
+.paquete-info h3 {
+    color: var(--color-secundario-turquesa);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+.paquete-info ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.paquete-info ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #3a3a3a;
+    display: flex;
+    align-items: center;
+    font-size: 0.95em;
+}
+
+.paquete-info ul li::before {
+    content: "★";
+    color: var(--color-primario-dorado);
+    font-size: 1.1em;
+    margin-right: 10px;
+}
+
+.costo {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--color-primario-dorado);
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #3a3a3a;
+    border-radius: 5px;
+}
+
+/* --- SECCIÓN PORTAFOLIO (portafolio.html) (Mantenidas) --- */
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+    overflow: hidden;
+    border: 5px solid var(--color-primario-dorado);
+    border-radius: 15px;
+}
+
+.carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    display: block;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 15px;
+    color: var(--color-acento-claro);
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(66, 184, 176, 0.8);
+}
+
+/* --- PIE DE PÁGINA (FOOTER) (Mantenidas) --- */
+footer {
+    background-color: #0d0d0d;
+    color: var(--color-texto-claro);
+    padding: 40px 20px;
+    text-align: center;
+
+    border-top: 2px solid var(--color-primario-dorado);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: flex-start;
+}
+
+footer h3 {
+    color: var(--color-secundario-turquesa);
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.contact-info, .social-links {
+    margin: 15px;
+    max-width: 300px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.social-icon {
+    display: inline-block;
+    font-size: 2.5em;
+    color: var(--color-texto-claro);
+    transition: all 0.3s ease;
+    filter: opacity(1);
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+    filter: opacity(0.8);
+    color: var(--color-secundario-turquesa);
+}
+
+/* --- RESPONSIVIDAD (Media Queries) --- */
+@media (min-width: 768px) {
+    /* En desktop, el header utiliza el .header-content con space-between */
+    header {
+        min-height: auto; /* Altura auto para que se ajuste al contenido */
+    }
+
+    .logo-group {
+        /* No necesitamos cambios adicionales aquí, flexbox ya hace el trabajo */
+    }
+
+    /* Reglas previamente eliminadas/modificadas: */
+    /* .logo-container ya no existe */
+    /* .openbtn-menu se alinea a la izquierda por defecto en flexbox */
+}
+
+@media (max-width: 767px) {
+    /* En móvil, cambiamos la alineación para que el logo y el menú estén centrados o arriba */
+    .header-content {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        align-items: center; /* Centra horizontalmente */
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    
+    .openbtn-menu {
+        /* Se mueve arriba por defecto, lo centramos en móvil */
+        margin-right: 0; 
+        margin-bottom: 15px;
+    }
+
+    .logo-group {
+        /* Centramos el grupo de logo y título */
+        align-items: center;
+        text-align: center;
+    }
+    
+    header h1 {
+        white-space: normal; /* Permite que el texto se rompa en varias líneas */
+        font-size: 1.1em;
+    }
+
+    /* Mantenemos tus estilos de footer en móvil */
+    .contact-info, .social-links {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+}

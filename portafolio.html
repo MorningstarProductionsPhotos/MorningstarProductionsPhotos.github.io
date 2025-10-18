@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Star PRODUCTIONS - Portafolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <nav id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="index.html">Historia</a>
+        <a href="paquetes.html">Paquetes</a>
+        <a href="portafolio.html">Portafolio</a>
+    </nav>
+
+    <div id="main-content">
+        
+        <header>
+            <div class="header-content">
+                
+                <span class="openbtn-menu" onclick="openNav()">&#9776; Menú</span>
+                
+                <div class="logo-group"> 
+                    <a href="index.html" class="logo-link">
+                        <img src="logo.jpg" alt="Logo Morning Star Productions" class="logo-img">
+                    </a>
+                    <h1>AGENCIA MORNING STAR PRODUCTIONS</h1>
+                </div>
+
+            </div>
+        </header>
+        <main>
+            <section class="portafolio-section">
+                <h2>Nuestro Portafolio de Trabajo</h2>
+                <p style="text-align: center; color: var(--color-secundario-turquesa);">Una muestra de la calidad y el arte visual que ofrecemos. Desliza para ver nuestros proyectos más destacados.</p>
+                
+                <div class="carousel-container">
+                    <div class="carousel-slide">
+                        <img src="1.jpg" alt="Portafolio Foto 1: Retrato profesional">
+                        <img src="2.jpg" alt="Portafolio Foto 2: Boda en exteriores">
+                        <img src="4.jpg" alt="Portafolio Foto 4: Evento corporativo">
+                        <img src="5.jpg" alt="Portafolio Foto 5: Paisaje cinematográfico">
+					    <img src="3.jpg" alt="Portafolio Foto 1: Retrato profesional">
+                        <img src="6.jpg" alt="Portafolio Foto 2: Boda en exteriores">
+                        <img src="7.jpg" alt="Portafolio Foto 4: Evento corporativo">
+                        <img src="8.jpg" alt="Portafolio Foto 5: Paisaje cinematográfico">
+                    </div>
+                  <a class="prev" onclick="moveToSlide(currentSlideIndex - 1)">&#10094;</a>
+				  <a class="next" onclick="moveToSlide(currentSlideIndex + 1)">&#10095;</a>
+                </div>
+
+                <p style="text-align: center; margin-top: 30px;">¿Te gusta lo que ves? Contáctanos para cotizar tu proyecto.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="contact-info">
+                <h3>Contacto</h3>
+               <p><i class="fas fa-envelope"></i> morn1ngstar.product10ns.agency@gmail.com
+</p>
+                <p><i class="fas fa-phone"></i> +52-777-439-5911</p>
+            </div>
+            <div class="social-links">
+                <h3>Síguenos</h3>
+               <a href="https://www.facebook.com/share/177vKkxTF1/?mibextid=wwXIfrhttps://www.facebook.com/share/177vKkxTF1/?mibextid=wwXIfr" target="_blank" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/morningstarproduct?igsh=ZnN0cGliNzVsMW9r&utm_source=qr" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/7774395911" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2025 AGENCIA Morning Star PRODUCTIONS. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
